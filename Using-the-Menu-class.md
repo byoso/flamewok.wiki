@@ -30,14 +30,18 @@ menu.ask()
 # About parameters
 
 When creating a menu (menu=Menu(parameters)), it is possible to pass parameters to the menu to customize it.
-parameters are:
+Defaults parameters are:
 
+```python
+Menu(
 inside_sep=": ",
 sep=" | ",
 box_size=20,
 line_length=80,
 prompt="?> ",
 error_message="\n!! Wrong entry, you must enter a valid choice !!",
+)
+```
 
 
 # Manipulating an existing menu
