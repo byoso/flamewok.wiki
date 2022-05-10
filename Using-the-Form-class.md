@@ -4,10 +4,13 @@ first, import the Form class:
 from flamewok import Form
 
 create a form:
+```python
 form = Form([
         < some tuples >,
         ...
     ], error_message=<str>)
+
+```
 
 The tuples must be constructed like this:
 (str(the attribute used to gather the data), str(a text to display before the prompt), validator (optional), error_message(optional)).
@@ -16,11 +19,16 @@ error_message (optional in a field): will overload both the form error_message a
 error_message (optional in a form): will overload the default error_message.
 
 display the form and gather datas:
+```python
 response = form.ask()
+```
 
 The response obtained is an object Response, that have the attributes set in the tuples given at the form creation.
 The data gathered is now accessible doing:
-my_data = response.attribute
+```python
+my_data = response.some_attribute
+
+```
 
 (Basic python tip: you can convert it to a dict doing: my_dictionnary = response.__dict__)
 
@@ -35,13 +43,20 @@ insert/remove/append/etc... some Fields objects in it.
 The class Field can be imported: from flamewok import Field
 
 create a Field:
+```python
 field = Field(str(name), str(label), validator, error_message)
+```
 
 name : the name is the only argument absolutely required, it will be the attribute of the
 response you'll get from Form.ask().
-ex: field('toto')
-    response = form.ask()
-    response.toto
+```python
+field = Field('toto')
+form.fields.append(field)
+response = form.ask()
+response.toto
+
+>>> 'something'
+```
 
 label: text displayed before the prompt
 
@@ -60,7 +75,9 @@ Flamewok provides a prebuilt helper for validation : check_type
 check_type(value, type): returns a boolean
 
 a validator could be for example:
-    lambda x: check_type(x, int)
+```python
+ lambda x: check_type(x, int)
+```
 
 Note: the real type of an input is always a str, check_type is just
     checking if the value COULD be converted into the given type.
