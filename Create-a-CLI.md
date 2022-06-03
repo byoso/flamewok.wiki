@@ -44,6 +44,7 @@ Each CLI route is a tuple composed of:
 - an optionnal description that will be displayed in the auto generated help.
 
 ## Arguments
+You must NOT insert empty spaces ' ' within an argument (or a simple word), but you can use '_' instead.
 
 It is possible to define a type (int, float, bool, or str) for the arguments like this:
 ```
