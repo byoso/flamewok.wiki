@@ -31,8 +31,7 @@ if __name__ == "__main__":
     cli.route(
         "This is a CLI test\n", # this will appear in the help, a simple string is not a route.
         ("", main, "Launches the main programm"),
-        ("-h", cli.help, "displays this help"), # cli.help calls the auto generated help
-        ("--help", cli.help, 'Idem'), # every route must be defined, even if it does the same as another route
+        (["-h", "--help"], cli.help, "displays this help"), # cli.help calls the auto generated help
         ("see <int:a> <bool:> <str:> <float:>", see, "Show the arguments given in the CLI"),
         ("multi <some_numbers>", multi, "multiply the numbers"),
     )
