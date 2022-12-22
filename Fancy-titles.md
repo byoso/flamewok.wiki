@@ -21,7 +21,7 @@ print(big_text(
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 
-or with default settings:
+# or with default settings:
 
 print(big_text("Example"))
 
